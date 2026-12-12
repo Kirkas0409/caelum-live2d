@@ -1,0 +1,584 @@
+{
+ "schema": 2,
+ "modelName": "xingchen-oru",
+ "version": "1.0.0",
+ "canvasWidth": 864,
+ "canvasHeight": 1152,
+ "headPivot": [
+  372.0,
+  266.0
+ ],
+ "neckPivot": [
+  372.0,
+  292.0
+ ],
+ "eyeLCenter": [
+  406.3,
+  164.4
+ ],
+ "eyeRCenter": [
+  336.3,
+  168.9
+ ],
+ "mouthCenter": [
+  376.0,
+  232.0
+ ],
+ "bust": false,
+ "parts": [
+  {
+   "id": "back_hair",
+   "name": "back_hair",
+   "nameZh": "後髮",
+   "group": "hair",
+   "zIndex": 0,
+   "pivot": [
+    372.0,
+    140.0
+   ],
+   "meshCols": 16,
+   "meshRows": 14,
+   "src": "./characters/xingchen/parts/back_hair.png",
+   "bounds": {
+    "x": 262,
+    "y": 1,
+    "w": 188,
+    "h": 217
+   },
+   "visible": true,
+   "opacity": 1
+  },
+  {
+   "id": "body_inner",
+   "name": "body_inner",
+   "nameZh": "身體與披風",
+   "group": "body",
+   "zIndex": 1,
+   "pivot": [
+    372.0,
+    600.0
+   ],
+   "meshCols": 16,
+   "meshRows": 36,
+   "src": "./characters/xingchen/parts/body_inner.png",
+   "bounds": {
+    "x": 0,
+    "y": 214,
+    "w": 797,
+    "h": 938
+   },
+   "visible": true,
+   "opacity": 1
+  },
+  {
+   "id": "face_base",
+   "name": "face_base",
+   "nameZh": "臉",
+   "group": "head",
+   "zIndex": 2,
+   "pivot": [
+    372.0,
+    200.0
+   ],
+   "meshCols": 14,
+   "meshRows": 14,
+   "src": "./characters/xingchen/parts/face_base.png",
+   "bounds": {
+    "x": 277,
+    "y": 23,
+    "w": 194,
+    "h": 258
+   },
+   "visible": true,
+   "opacity": 1
+  },
+  {
+   "id": "nose",
+   "name": "nose",
+   "nameZh": "鼻子",
+   "group": "face",
+   "zIndex": 3,
+   "pivot": [
+    373.5,
+    213.5
+   ],
+   "meshCols": 2,
+   "meshRows": 2,
+   "src": "./characters/xingchen/parts/nose.png",
+   "bounds": {
+    "x": 359,
+    "y": 199,
+    "w": 29,
+    "h": 29
+   },
+   "visible": true,
+   "opacity": 1
+  },
+  {
+   "id": "eye_R_sclera",
+   "name": "eye_R_sclera",
+   "nameZh": "右眼白",
+   "group": "face",
+   "zIndex": 4,
+   "pivot": [
+    336.3,
+    168.9
+   ],
+   "meshCols": 8,
+   "meshRows": 4,
+   "src": "./characters/xingchen/parts/eye_R_sclera.png",
+   "bounds": {
+    "x": 301,
+    "y": 156,
+    "w": 61,
+    "h": 31
+   },
+   "visible": true,
+   "opacity": 1
+  },
+  {
+   "id": "eye_R_iris",
+   "name": "eye_R_iris",
+   "nameZh": "右虹膜",
+   "group": "face",
+   "zIndex": 5,
+   "pivot": [
+    336.3,
+    168.9
+   ],
+   "meshCols": 6,
+   "meshRows": 6,
+   "src": "./characters/xingchen/parts/eye_R_iris.png",
+   "bounds": {
+    "x": 319,
+    "y": 151,
+    "w": 35,
+    "h": 37
+   },
+   "visible": true,
+   "opacity": 1,
+   "clipBy": "eye_R_sclera"
+  },
+  {
+   "id": "eye_R_highlight_main",
+   "name": "eye_R_highlight_main",
+   "nameZh": "右眼高光",
+   "group": "face",
+   "zIndex": 6,
+   "pivot": [
+    336.3,
+    168.9
+   ],
+   "meshCols": 4,
+   "meshRows": 4,
+   "src": "./characters/xingchen/parts/eye_R_highlight_main.png",
+   "bounds": {
+    "x": 320,
+    "y": 159,
+    "w": 33,
+    "h": 27
+   },
+   "visible": true,
+   "opacity": 1,
+   "clipBy": "eye_R_sclera"
+  },
+  {
+   "id": "eye_R_lashes_lower",
+   "name": "eye_R_lashes_lower",
+   "nameZh": "右下睫毛",
+   "group": "face",
+   "zIndex": 7,
+   "pivot": [
+    336.3,
+    176.9
+   ],
+   "meshCols": 6,
+   "meshRows": 2,
+   "src": "./characters/xingchen/parts/eye_R_lashes_lower.png",
+   "bounds": {
+    "x": 297,
+    "y": 162,
+    "w": 66,
+    "h": 29
+   },
+   "visible": true,
+   "opacity": 1
+  },
+  {
+   "id": "eye_R_lashes_upper",
+   "name": "eye_R_lashes_upper",
+   "nameZh": "右上睫毛",
+   "group": "face",
+   "zIndex": 8,
+   "pivot": [
+    336.3,
+    162.9
+   ],
+   "meshCols": 10,
+   "meshRows": 4,
+   "src": "./characters/xingchen/parts/eye_R_lashes_upper.png",
+   "bounds": {
+    "x": 297,
+    "y": 149,
+    "w": 72,
+    "h": 29
+   },
+   "visible": true,
+   "opacity": 1
+  },
+  {
+   "id": "eye_R_closed",
+   "name": "eye_R_closed",
+   "nameZh": "右閉眼",
+   "group": "face",
+   "zIndex": 9,
+   "pivot": [
+    336.3,
+    168.9
+   ],
+   "meshCols": 6,
+   "meshRows": 4,
+   "src": "./characters/xingchen/parts/eye_R_closed.png",
+   "bounds": {
+    "x": 293,
+    "y": 152,
+    "w": 80,
+    "h": 45
+   },
+   "visible": true,
+   "opacity": 1
+  },
+  {
+   "id": "eye_L_sclera",
+   "name": "eye_L_sclera",
+   "nameZh": "左眼白",
+   "group": "face",
+   "zIndex": 10,
+   "pivot": [
+    406.3,
+    164.4
+   ],
+   "meshCols": 8,
+   "meshRows": 4,
+   "src": "./characters/xingchen/parts/eye_L_sclera.png",
+   "bounds": {
+    "x": 381,
+    "y": 152,
+    "w": 57,
+    "h": 31
+   },
+   "visible": true,
+   "opacity": 1
+  },
+  {
+   "id": "eye_L_iris",
+   "name": "eye_L_iris",
+   "nameZh": "左虹膜",
+   "group": "face",
+   "zIndex": 11,
+   "pivot": [
+    406.3,
+    164.4
+   ],
+   "meshCols": 6,
+   "meshRows": 6,
+   "src": "./characters/xingchen/parts/eye_L_iris.png",
+   "bounds": {
+    "x": 389,
+    "y": 146,
+    "w": 35,
+    "h": 37
+   },
+   "visible": true,
+   "opacity": 1,
+   "clipBy": "eye_L_sclera"
+  },
+  {
+   "id": "eye_L_highlight_main",
+   "name": "eye_L_highlight_main",
+   "nameZh": "左眼高光",
+   "group": "face",
+   "zIndex": 12,
+   "pivot": [
+    406.3,
+    164.4
+   ],
+   "meshCols": 4,
+   "meshRows": 4,
+   "src": "./characters/xingchen/parts/eye_L_highlight_main.png",
+   "bounds": {
+    "x": 390,
+    "y": 153,
+    "w": 25,
+    "h": 30
+   },
+   "visible": true,
+   "opacity": 1,
+   "clipBy": "eye_L_sclera"
+  },
+  {
+   "id": "eye_L_lashes_lower",
+   "name": "eye_L_lashes_lower",
+   "nameZh": "左下睫毛",
+   "group": "face",
+   "zIndex": 13,
+   "pivot": [
+    406.3,
+    172.4
+   ],
+   "meshCols": 6,
+   "meshRows": 2,
+   "src": "./characters/xingchen/parts/eye_L_lashes_lower.png",
+   "bounds": {
+    "x": 375,
+    "y": 158,
+    "w": 70,
+    "h": 31
+   },
+   "visible": true,
+   "opacity": 1
+  },
+  {
+   "id": "eye_L_lashes_upper",
+   "name": "eye_L_lashes_upper",
+   "nameZh": "左上睫毛",
+   "group": "face",
+   "zIndex": 14,
+   "pivot": [
+    406.3,
+    158.4
+   ],
+   "meshCols": 10,
+   "meshRows": 4,
+   "src": "./characters/xingchen/parts/eye_L_lashes_upper.png",
+   "bounds": {
+    "x": 375,
+    "y": 144,
+    "w": 70,
+    "h": 30
+   },
+   "visible": true,
+   "opacity": 1
+  },
+  {
+   "id": "eye_L_closed",
+   "name": "eye_L_closed",
+   "nameZh": "左閉眼",
+   "group": "face",
+   "zIndex": 15,
+   "pivot": [
+    406.3,
+    164.4
+   ],
+   "meshCols": 6,
+   "meshRows": 4,
+   "src": "./characters/xingchen/parts/eye_L_closed.png",
+   "bounds": {
+    "x": 371,
+    "y": 147,
+    "w": 78,
+    "h": 46
+   },
+   "visible": true,
+   "opacity": 1
+  },
+  {
+   "id": "brow_R",
+   "name": "brow_R",
+   "nameZh": "右眉",
+   "group": "face",
+   "zIndex": 16,
+   "pivot": [
+    333.0,
+    153.5
+   ],
+   "meshCols": 6,
+   "meshRows": 2,
+   "src": "./characters/xingchen/parts/brow_R.png",
+   "bounds": {
+    "x": 301,
+    "y": 138,
+    "w": 64,
+    "h": 31
+   },
+   "visible": true,
+   "opacity": 1
+  },
+  {
+   "id": "brow_L",
+   "name": "brow_L",
+   "nameZh": "左眉",
+   "group": "face",
+   "zIndex": 17,
+   "pivot": [
+    407.0,
+    151.5
+   ],
+   "meshCols": 6,
+   "meshRows": 2,
+   "src": "./characters/xingchen/parts/brow_L.png",
+   "bounds": {
+    "x": 371,
+    "y": 136,
+    "w": 72,
+    "h": 31
+   },
+   "visible": true,
+   "opacity": 1
+  },
+  {
+   "id": "mouth_cavity",
+   "name": "mouth_cavity",
+   "nameZh": "張嘴",
+   "group": "face",
+   "zIndex": 18,
+   "pivot": [
+    376.0,
+    234.0
+   ],
+   "meshCols": 6,
+   "meshRows": 6,
+   "src": "./characters/xingchen/parts/mouth_cavity.png",
+   "bounds": {
+    "x": 349,
+    "y": 220,
+    "w": 52,
+    "h": 41
+   },
+   "visible": true,
+   "opacity": 1
+  },
+  {
+   "id": "mouth_lip_open",
+   "name": "mouth_lip_open",
+   "nameZh": "張嘴唇線",
+   "group": "face",
+   "zIndex": 19,
+   "pivot": [
+    376.0,
+    234.0
+   ],
+   "meshCols": 6,
+   "meshRows": 4,
+   "src": "./characters/xingchen/parts/mouth_lip_open.png",
+   "bounds": {
+    "x": 344,
+    "y": 212,
+    "w": 65,
+    "h": 52
+   },
+   "visible": true,
+   "opacity": 1
+  },
+  {
+   "id": "mouth_closed",
+   "name": "mouth_closed",
+   "nameZh": "閉嘴",
+   "group": "face",
+   "zIndex": 20,
+   "pivot": [
+    376.0,
+    231.0
+   ],
+   "meshCols": 6,
+   "meshRows": 2,
+   "src": "./characters/xingchen/parts/mouth_closed.png",
+   "bounds": {
+    "x": 340,
+    "y": 216,
+    "w": 72,
+    "h": 38
+   },
+   "visible": true,
+   "opacity": 1
+  },
+  {
+   "id": "hair_side_R",
+   "name": "hair_side_R",
+   "nameZh": "右耳墜",
+   "group": "hair",
+   "zIndex": 21,
+   "pivot": [
+    305.0,
+    205.0
+   ],
+   "meshCols": 6,
+   "meshRows": 14,
+   "src": "./characters/xingchen/parts/hair_side_R.png",
+   "bounds": {
+    "x": 283,
+    "y": 185,
+    "w": 53,
+    "h": 95
+   },
+   "visible": true,
+   "opacity": 1
+  },
+  {
+   "id": "hair_side_L",
+   "name": "hair_side_L",
+   "nameZh": "左髮飾耳墜",
+   "group": "hair",
+   "zIndex": 22,
+   "pivot": [
+    470.0,
+    150.0
+   ],
+   "meshCols": 6,
+   "meshRows": 14,
+   "src": "./characters/xingchen/parts/hair_side_L.png",
+   "bounds": {
+    "x": 433,
+    "y": 185,
+    "w": 62,
+    "h": 55
+   },
+   "visible": true,
+   "opacity": 1
+  },
+  {
+   "id": "hair_bangs",
+   "name": "hair_bangs",
+   "nameZh": "瀏海與頭髮",
+   "group": "hair",
+   "zIndex": 23,
+   "pivot": [
+    372.0,
+    90.0
+   ],
+   "meshCols": 14,
+   "meshRows": 12,
+   "src": "./characters/xingchen/parts/hair_bangs.png",
+   "bounds": {
+    "x": 232,
+    "y": 0,
+    "w": 272,
+    "h": 294
+   },
+   "visible": true,
+   "opacity": 1
+  },
+  {
+   "id": "prop_oru_cushion",
+   "name": "prop_oru_cushion",
+   "nameZh": "歐魯與坐墊",
+   "group": "accessory",
+   "zIndex": 24,
+   "pivot": [
+    745.5,
+    528.5
+   ],
+   "meshCols": 10,
+   "meshRows": 12,
+   "src": "./characters/xingchen/parts/prop_oru_cushion.png",
+   "bounds": {
+    "x": 627,
+    "y": 337,
+    "w": 237,
+    "h": 383
+   },
+   "visible": true,
+   "opacity": 1
+  }
+ ]
+}

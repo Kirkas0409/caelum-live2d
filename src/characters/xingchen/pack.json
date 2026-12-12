@@ -1,0 +1,74 @@
+{
+  "schema": 1,
+  "id": "xingchen",
+  "order": -1,
+  "accent": "#C9A045",
+  "assetBase": "./characters/xingchen",
+  "rig": "rig.json",
+  "avatar": {
+    "candidates": [
+      "avatar.png",
+      "parts/face_base.png"
+    ],
+    "badgeStyle": "portrait"
+  },
+  "render": {
+    "bangsShadow": {
+      "alpha": 0.1,
+      "offsetY": 6
+    }
+  },
+  "props": [
+    {
+      "id": "prop_oru_cushion",
+      "icon": "🐈‍⬛",
+      "attach": "shoulder_L",
+      "label": {
+        "zh-CN": "欧鲁与坐垫",
+        "zh-TW": "歐魯與坐墊",
+        "en": "Oru on Cushion",
+        "ja": "オルとクッション",
+        "ko": "오루와 쿠션"
+      },
+      "keywords": "歐魯 欧鲁 黑貓 黑猫 坐墊 cat oru cushion"
+    }
+  ],
+  "license": "Personal",
+  "i18n": {
+    "zh-CN": {
+      "name": "凱勒姆",
+      "studioTitle": "凱勒姆 & 歐魯 Live2D",
+      "tagline": "凱勒姆成男与黑猫欧鲁",
+      "featureHint": "凱勒姆成男 + 漂浮坐垫上的黑猫欧鲁",
+      "keywords": "凱勒姆 欧鲁 黑猫 caelum oru"
+    },
+    "zh-TW": {
+      "name": "凱勒姆",
+      "studioTitle": "凱勒姆 & 歐魯 Live2D",
+      "tagline": "凱勒姆成男與黑貓歐魯",
+      "featureHint": "凱勒姆成男 + 漂浮坐墊上的黑貓歐魯",
+      "keywords": "凱勒姆 歐魯 黑貓 caelum oru"
+    },
+    "en": {
+      "name": "Caelum",
+      "studioTitle": "Caelum & 歐魯 Live2D",
+      "tagline": "Starlit prince & black cat Oru",
+      "featureHint": "Floating black cat Oru on a cushion",
+      "keywords": "caelum oru cat prince"
+    },
+    "ja": {
+      "name": "凱勒姆",
+      "studioTitle": "凱勒姆 & 歐魯 Live2D",
+      "tagline": "凱勒姆と黒猫オル",
+      "featureHint": "浮かぶクッションの黒猫オル",
+      "keywords": "凱勒姆 オル 黒猫 caelum"
+    },
+    "ko": {
+      "name": "카일룸",
+      "studioTitle": "카일룸 & 歐魯 Live2D",
+      "tagline": "카일룸과 검은 고양이 오루",
+      "featureHint": "떠다니는 쿠션 위의 오루",
+      "keywords": "카일룸 오루 고양이 caelum"
+    }
+  }
+}
