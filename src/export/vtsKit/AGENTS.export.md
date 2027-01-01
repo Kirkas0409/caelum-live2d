@@ -1,6 +1,6 @@
 # 给 AI 的说明
 
-这个文件夹是 LangCore Live2D Studio 导出的角色包。用户把它交给你，是要你把它变成 VTube Studio 能直接加载的 Live2D 模型。用用户说话的语言回复。
+这个文件夹是 Caelum & Oru Live2D Studio 导出的角色包。用户把它交给你，是要你把它变成 VTube Studio 能直接加载的 Live2D 模型。用用户说话的语言回复。
 
 ## 包里有什么
 
@@ -12,7 +12,7 @@
 | `get-vts-kit.py` | 引导脚本：下载转换工具到 `vts-kit/` |
 | `PROMPT.md` | 另一条路线：在 Cubism Editor 里手工绑定时用的提示词 |
 
-转换工具不在包里，它是单独的项目 [langcore-vts-kit](https://github.com/BEIzzI-awa/langcore-vts-kit)（MIT 许可）。
+转换工具不在包里，它是单独的项目 [langcore-vts-kit](https://github.com/Kirkas0409/caelum-live2d)（MIT 许可）。
 
 ## 怎么做
 

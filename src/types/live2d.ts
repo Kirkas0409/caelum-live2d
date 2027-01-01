@@ -356,8 +356,8 @@ export function createDefaultParams(): ParamValues {
 export const VOWEL_PRESETS: VowelPreset[] = [
   { id: 'REST', label: '闭', kana: '–', params: { ParamMouthOpenY: 0, ParamMouthForm: 0.25, ParamMouthFunnel: 0, ParamMouthPucker: 0, ParamMouthX: 0 } },
   { id: 'A', label: 'A', kana: 'あ', params: { ParamMouthOpenY: 0.95, ParamMouthForm: 0.45, ParamMouthFunnel: 0.15, ParamMouthPucker: 0, ParamMouthX: 0 } },
-  { id: 'I', label: 'I', kana: 'い', params: { ParamMouthOpenY: 0.34, ParamMouthForm: 1.0, ParamMouthFunnel: 0, ParamMouthPucker: 0, ParamMouthX: 0 } },
-  { id: 'U', label: 'U', kana: 'う', params: { ParamMouthOpenY: 0.42, ParamMouthForm: -0.45, ParamMouthFunnel: 0.55, ParamMouthPucker: 0.92, ParamMouthX: 0 } },
+  { id: 'I', label: 'I', kana: 'い', params: { ParamMouthOpenY: 0.44, ParamMouthForm: 1.0, ParamMouthFunnel: 0, ParamMouthPucker: 0, ParamMouthX: 0 } },
+  { id: 'U', label: 'U', kana: 'う', params: { ParamMouthOpenY: 0.48, ParamMouthForm: -0.45, ParamMouthFunnel: 0.55, ParamMouthPucker: 0.95, ParamMouthX: 0 } },
   { id: 'E', label: 'E', kana: 'え', params: { ParamMouthOpenY: 0.62, ParamMouthForm: 0.65, ParamMouthFunnel: 0.05, ParamMouthPucker: 0, ParamMouthX: 0 } },
   { id: 'O', label: 'O', kana: 'お', params: { ParamMouthOpenY: 0.82, ParamMouthForm: -0.35, ParamMouthFunnel: 0.95, ParamMouthPucker: 0.48, ParamMouthX: 0 } },
 ];
@@ -536,7 +536,7 @@ export const EXPRESSION_PRESETS: ExpressionPreset[] = [
     name: 'Starry / Wow',
     nameZh: '星芒惊喜',
     accent: '#5FD3F3',
-    description: '语核四芒星亮眼 + 圆唇 O 型 + 猫耳高亮',
+    description: '四芒星亮眼 + 圓唇 O 型',
     params: {
       ParamEyeLOpen: 1.22,
       ParamEyeROpen: 1.22,

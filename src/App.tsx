@@ -192,6 +192,10 @@ const EMPTY_CAPABILITIES: RigCapabilities = {
   catEars: false,
   starryEyes: false,
   bust: false,
+  arms: false,
+  ahoge: false,
+  skirt: false,
+  ribbon: false,
 };
 
 const DEFAULT_PHYSICS_CONFIG: PhysicsConfig = {
@@ -264,13 +268,7 @@ function writeMusicConsent(value: 'on' | 'off'): void {
 
 const QQ_SUPPORT_KEY = 'live2d-studio-qq-support-seen';
 
-function readQqSupportSeen(): boolean {
-  try {
-    return window.localStorage.getItem(QQ_SUPPORT_KEY) === '1';
-  } catch {
-    return false;
-  }
-}
+
 
 function writeQqSupportSeen(): void {
   try {
@@ -463,11 +461,11 @@ export function App() {
   const [musicChoice, setMusicChoice] = useState<MusicChoice>(
     initialMusicConsent.current === 'on' ? 'default' : 'off',
   );
-  const [musicPromptOpen, setMusicPromptOpen] = useState(
-    !isObsMode && initialMusicConsent.current == null,
-  );
+  const [musicPromptOpen, setMusicPromptOpen] = useState(false);
   const [tourOpen, setTourOpen] = useState(false);
   const [qqSupportOpen, setQqSupportOpen] = useState(false);
+  const [oruHearts, setOruHearts] = useState<Array<{ id: number; x: number; y: number; dx: number; emoji: string }>>([]);
+  const oruHeartIdRef = useRef(0);
   const [customMusicUrl, setCustomMusicUrl] = useState<string | null>(null);
   const musicChoiceRef = useRef<MusicChoice>(initialMusicConsent.current === 'on' ? 'default' : 'off');
   const musicFileRef = useRef<HTMLInputElement>(null);
@@ -797,7 +795,7 @@ export function App() {
     setToast({ id, message, canUndo: opts?.canUndo });
     toastTimerRef.current = window.setTimeout(() => {
       setToast((cur) => (cur?.id === id ? null : cur));
-    }, opts?.canUndo ? 4200 : 2400);
+    }, opts?.canUndo ? 4200 : 3200);
   }, []);
 
   const pushSharedControl = useCallback(
@@ -1593,7 +1591,7 @@ export function App() {
       const mode = trackingModeRef.current;
       const working = workingParamsRef.current;
       Object.assign(working, manualParamsRef.current);
-      let allowAutoBlink = true;
+      let allowAutoBlink = mode !== 'manual';
       let externalForce: PhysicsExternalForce | undefined;
 
       if (mode === 'cursor') {
@@ -1806,6 +1804,7 @@ export function App() {
         // HoloCardStage's alpha-bbox normalizer then frames the tight silhouette isotropically to 5:7.
         const cardLiveOpts: RenderOptions = {
           ...effectiveOpts,
+          showMeshWireframe: false,
           backgroundStyle: 'transparent',
           zoom: 0.94,
           panX: 0,
@@ -2356,6 +2355,9 @@ export function App() {
     targetExprRef.current = null;
     manualParamsRef.current[id] = value;
     setUiParams((prev) => ({ ...prev, [id]: value }));
+    if (id === 'ParamBreath') {
+      setPhysicsConfig((prev) => (prev.breathEnabled ? { ...prev, breathEnabled: false } : prev));
+    }
     if (petOpenRef.current) {
       petSocketRef.current?.send({
         type: 'frame:params',
@@ -3179,7 +3181,7 @@ export function App() {
   }, []);
 
   useEffect(() => {
-    if (isObsMode || isMobile || musicPromptOpen || qqSupportOpen) return;
+    if (isObsMode || musicPromptOpen || qqSupportOpen) return;
     try {
       if (window.localStorage.getItem(TOUR_DONE_KEY) === '1') return;
     } catch {
@@ -3187,13 +3189,7 @@ export function App() {
     }
     const id = window.setTimeout(() => setTourOpen(true), 500);
     return () => window.clearTimeout(id);
-  }, [isObsMode, isMobile, musicPromptOpen, qqSupportOpen]);
-
-  useEffect(() => {
-    if (isObsMode || musicPromptOpen) return;
-    if (readQqSupportSeen()) return;
-    setQqSupportOpen(true);
-  }, [isObsMode, musicPromptOpen]);
+  }, [isObsMode, musicPromptOpen, qqSupportOpen]);
 
   useEffect(() => {
     if (!safariBleed.active || musicPromptOpen || qqSupportOpen) return;
@@ -3216,9 +3212,33 @@ export function App() {
     return () => stage.removeEventListener('wheel', onWheel);
   }, []);
 
+  const tryPokeOru = useCallback((clientX: number, clientY: number): boolean => {
+    const renderer = rendererRef.current;
+    const canvas = canvasRef.current;
+    if (!renderer || !canvas) return false;
+    const [clipX, clipY] = clientToClip(canvas, clientX, clientY);
+    if (!renderer.hitTestProp(clipX, clipY, 'prop_oru_cushion')) return false;
+    renderer.triggerPropBounce('prop_oru_cushion');
+    const emojis = ['❤️', '💛', '✨', '💕', '⭐'];
+    const batch = Array.from({ length: 5 }, (_, idx) => ({
+      id: ++oruHeartIdRef.current,
+      x: clientX + (Math.random() - 0.5) * 36,
+      y: clientY - 10 + (Math.random() - 0.5) * 18,
+      dx: (idx - 2) * 16 + (Math.random() - 0.5) * 14,
+      emoji: emojis[idx % emojis.length],
+    }));
+    setOruHearts((prev) => [...prev.slice(-15), ...batch]);
+    const ids = new Set(batch.map((h) => h.id));
+    window.setTimeout(() => {
+      setOruHearts((prev) => prev.filter((h) => !ids.has(h.id)));
+    }, 1150);
+    return true;
+  }, [rendererRef]);
+
   // Desktop drag pan (guarded strictly to canvas clicks so HUD buttons inside <main> never start drags)
   const handleStageMouseDown = (e: React.MouseEvent) => {
     if (e.button !== 0 || e.target !== canvasRef.current) return;
+    if (tryPokeOru(e.clientX, e.clientY)) return;
     isDraggingRef.current = true;
     dragStartRef.current = {
       x: e.clientX,
@@ -3254,6 +3274,7 @@ export function App() {
     const g = touchGestureRef.current;
     if (e.touches.length === 1) {
       const touch = e.touches[0];
+      tryPokeOru(touch.clientX, touch.clientY);
       const now = Date.now();
       if (now - g.lastTapTime < 280) {
         handleResetView();
@@ -3705,6 +3726,7 @@ export function App() {
           onToggleTheme={handleToggleTheme}
           onSnapshot={handleSnapshot}
           onCopyShareUrl={handleCopyShareUrl}
+          onReplayTour={handleReplayTour}
           holoCardOpen={holoCardOpen}
           onToggleHoloCard={handleToggleHoloCard}
           onlineLabel={onlineLabel}
@@ -4142,11 +4164,11 @@ export function App() {
             <button
               type="button"
               onClick={handleResetView}
-              className="md3-interactive px-2 h-7 rounded-full text-[11px] font-medium flex items-center gap-1 cursor-pointer hover:bg-black/5 dark:hover:bg-white/10"
+              className="md3-interactive px-2 h-7 rounded-full text-[11px] font-medium flex items-center gap-1 cursor-pointer whitespace-nowrap shrink-0 hover:bg-black/5 dark:hover:bg-white/10"
               title={`${t.recenter} (0)`}
             >
-              <Maximize2 className="w-3 h-3" />
-              <span>{t.recenter}</span>
+              <Maximize2 className="w-3 h-3 shrink-0" />
+              <span className="whitespace-nowrap">{t.recenter}</span>
             </button>
 
             {onlineLabel && (
@@ -4403,8 +4425,25 @@ export function App() {
           onConfirm={handleConfirmPrivacyOff}
         />
       )}
-      {!isObsMode && !isMobile && (
-        <StudioTour open={tourOpen} isMobile={false} onClose={handleCloseTour} />
+      {oruHearts.length > 0 && (
+        <div className="fixed inset-0 z-30 pointer-events-none overflow-hidden" aria-hidden="true">
+          {oruHearts.map((h) => (
+            <span
+              key={h.id}
+              className="oru-heart absolute text-[20px] select-none drop-shadow-sm"
+              style={{
+                left: h.x,
+                top: h.y,
+                ['--hx' as string]: `${h.dx}px`,
+              }}
+            >
+              {h.emoji}
+            </span>
+          ))}
+        </div>
+      )}
+      {!isObsMode && (
+        <StudioTour open={tourOpen} isMobile={isMobile} onClose={handleCloseTour} />
       )}
 
       {qqSupportOpen && (
@@ -4539,7 +4578,7 @@ export function App() {
       {/* Adaptive Toast Notification with optional Undo button */}
       {toast && (
         <div
-          className={`${safariBleed.active ? 'absolute' : 'fixed'} left-1/2 -translate-x-1/2 z-40 px-4 py-2 rounded-full hig-material-elevated flex items-center gap-2 text-[12px] font-medium whitespace-nowrap`}
+          className={`${safariBleed.active ? 'absolute' : 'fixed'} left-1/2 -translate-x-1/2 z-[55] px-4 py-2 rounded-full hig-material-elevated flex items-center gap-2 text-[12px] font-medium whitespace-nowrap`}
           style={{
             color: 'var(--md-sys-color-on-surface)',
             ...(isMobile

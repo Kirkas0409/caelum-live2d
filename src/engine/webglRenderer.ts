@@ -305,12 +305,12 @@ void main() {
 
     // Dynamic rosy cheek blush on earless face_base
     if (u_cheekBlush > 0.001) {
-      vec2 leftCheek = vec2(0.23, 0.69);
-      vec2 rightCheek = vec2(0.77, 0.69);
-      float dL = length((v_uv - leftCheek) * vec2(1.0, 1.55));
-      float dR = length((v_uv - rightCheek) * vec2(1.0, 1.55));
-      float blush = (smoothstep(0.24, 0.02, dL) + smoothstep(0.24, 0.02, dR)) * u_cheekBlush * 0.38;
-      rgb = mix(rgb, vec3(1.0, 0.44, 0.54), clamp(blush, 0.0, 0.48));
+      vec2 leftCheek = vec2(0.26, 0.65);
+      vec2 rightCheek = vec2(0.74, 0.65);
+      float dL = length((v_uv - leftCheek) * vec2(1.0, 1.5));
+      float dR = length((v_uv - rightCheek) * vec2(1.0, 1.5));
+      float blush = (smoothstep(0.26, 0.02, dL) + smoothstep(0.26, 0.02, dR)) * u_cheekBlush * 0.58;
+      rgb = mix(rgb, vec3(1.0, 0.42, 0.52), clamp(blush, 0.0, 0.62));
     }
 
     c.rgb = rgb * c.a;
@@ -849,6 +849,51 @@ export class Live2DWebGLRenderer {
   private fMouthScaleY = 1;
   private fMouthShiftX = 0;
   private fTailTravelActive = false;
+  private propBounceStart = new Map<string, number>();
+
+  public triggerPropBounce(propId: string): void {
+    this.propBounceStart.set(propId, this.fTimeSec > 0 ? this.fTimeSec : performance.now() / 1000);
+  }
+
+  public hitTestProp(clipX: number, clipY: number, propId: string): boolean {
+    const part = this.partMap.get(propId);
+    if (!part || !part.meta.visible || part.liveOpacity <= 0.05) return false;
+    const verts = part.deformedPositions;
+    let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+    for (let i = 0; i < verts.length; i += 2) {
+      const vx = verts[i];
+      const vy = verts[i + 1];
+      if (vx < minX) minX = vx;
+      if (vx > maxX) maxX = vx;
+      if (vy < minY) minY = vy;
+      if (vy > maxY) maxY = vy;
+    }
+    const [cx, cy] = this.clipToCanvasCoords(clipX, clipY);
+    return cx >= minX - 10 && cx <= maxX + 10 && cy >= minY - 10 && cy <= maxY + 10;
+  }
+
+  private clipToCanvasCoords(clipX: number, clipY: number): [number, number] {
+    if (!this.manifest) return [-9999, -9999];
+    const cw = this.manifest.canvasWidth;
+    const ch = this.manifest.canvasHeight;
+    const aspect = this.canvas.width / Math.max(1, this.canvas.height);
+    const modelAspect = cw / ch;
+    let scaleX = 1;
+    let scaleY = 1;
+    if (aspect > modelAspect) {
+      scaleX = modelAspect / aspect;
+    } else {
+      scaleY = aspect / modelAspect;
+    }
+    const zoom = Number.isFinite(this.cachedZoom) && this.cachedZoom > 0 ? this.cachedZoom : 1;
+    const panX = Number.isFinite(this.cachedPanX) ? this.cachedPanX : 0;
+    const panY = Number.isFinite(this.cachedPanY) ? this.cachedPanY : 0;
+    const normX = (clipX - panX) / (scaleX * zoom);
+    const normY = (clipY - panY) / (scaleY * zoom);
+    const px = (normX * 0.5 + 0.5) * cw;
+    const py = (0.5 - normY * 0.5) * ch;
+    return [px, py];
+  }
   private fTimeSec = 0;
   private fBustActive = false;
   private fBustDX = 0;
@@ -1634,19 +1679,21 @@ export class Live2DWebGLRenderer {
     // 4. Shared 4x4 Bezier Warp Grids (computed once per deformed frame)
     this.faceWarpDx.fill(0);
     this.faceWarpDy.fill(0);
-    const puffX = this.fCheekPuff * 12.0;
+    const puffX = this.fCheekPuff * 24.0;
     const jawDrop = this.fMouthOpen * 5.8;
     const turnCheek = this.fAx * 6.2;
+    this.faceWarpDx[4] = -puffX * 0.45 + turnCheek * 0.4;
+    this.faceWarpDx[7] = puffX * 0.45 + turnCheek * 0.4;
     this.faceWarpDx[8] = -puffX + turnCheek * 0.65;
-    this.faceWarpDx[9] = -puffX * 0.3 + turnCheek;
-    this.faceWarpDx[10] = puffX * 0.3 + turnCheek;
+    this.faceWarpDx[9] = -puffX * 0.35 + turnCheek;
+    this.faceWarpDx[10] = puffX * 0.35 + turnCheek;
     this.faceWarpDx[11] = puffX + turnCheek * 0.65;
-    this.faceWarpDy[8] = this.fCheekPuff * 2.5;
-    this.faceWarpDy[11] = this.fCheekPuff * 2.5;
-    this.faceWarpDx[12] = -puffX * 0.4 + turnCheek * 0.22;
+    this.faceWarpDy[8] = this.fCheekPuff * 4.5;
+    this.faceWarpDy[11] = this.fCheekPuff * 4.5;
+    this.faceWarpDx[12] = -puffX * 0.55 + turnCheek * 0.22;
     this.faceWarpDx[13] = turnCheek * 0.18;
     this.faceWarpDx[14] = turnCheek * 0.18;
-    this.faceWarpDx[15] = puffX * 0.4 + turnCheek * 0.22;
+    this.faceWarpDx[15] = puffX * 0.55 + turnCheek * 0.22;
     this.faceWarpDy[13] = jawDrop;
     this.faceWarpDy[14] = jawDrop;
 
@@ -1735,10 +1782,12 @@ export class Live2DWebGLRenderer {
       opacity *= Math.max(0.28, 1 - eyeClosedF * 0.7);
     }
 
+    const effectiveMouthOpen = Math.max(mouthOpen, this.fPoutBlend * 0.45);
+    const effectiveOpenAlpha = Math.max(this.fOpenAlpha, this.fPoutBlend * 0.95);
     if (role === PartRole.MOUTH_CLOSED) {
-      opacity *= Math.max(0, Math.min(1, 1 - (mouthOpen - 0.04) * 7.0));
+      opacity *= Math.max(0, Math.min(1, 1 - (effectiveMouthOpen - 0.04) * 7.0));
     } else if (role === PartRole.MOUTH_POUT) {
-      opacity *= this.fOpenAlpha * this.fPoutBlend;
+      opacity *= effectiveOpenAlpha * this.fPoutBlend;
     } else if (role === PartRole.MOUTH_CAVITY || role === PartRole.MOUTH_TONGUE) {
       opacity *= this.fOpenAlpha * (1 - this.fPoutBlend * 0.96);
     } else if (role === PartRole.MOUTH_TEETH) {
@@ -2210,9 +2259,9 @@ export class Live2DWebGLRenderer {
           const eyeCy = b.y + b.h * 0.58;
           const lidScaleY = 0.05 + Math.max(0.04, open) * 0.95;
           y = eyeCy + (y - eyeCy) * lidScaleY;
-          if (smile > 0.01 && v > 0.50) {
+          if (smile > 0.01 && v > 0.42) {
             const arch = evalBezierPath1D(u, 0, 1.0, 1.0, 0);
-            y -= smile * 4.2 * arch * ((v - 0.50) / 0.50);
+            y -= smile * 8.2 * arch * ((v - 0.42) / 0.58);
           }
           const sideSign = isLeftPart ? 1 : -1;
           x = boxCx + (x - boxCx) * (1 - Math.max(0, -ax * sideSign) * 0.10);
@@ -2404,10 +2453,10 @@ export class Live2DWebGLRenderer {
         }
         case PartRole.MOUTH_CLOSED: {
           const cornerCurve = evalBezierPath1D(u, 1.0, -0.15, -0.15, 1.0);
-          const widthFactor = Math.max(0.45, 0.92 + mouthForm * 0.22 - mouthPucker * 0.36);
+          const widthFactor = Math.max(0.45, 0.92 + mouthForm * 0.36 - mouthPucker * 0.36);
           x = boxCx + (x - boxCx) * widthFactor + this.fMouthShiftX;
-          y -= mouthForm * 5.0 * cornerCurve;
-          y -= mouthX * (u - 0.5) * 6.0;
+          y -= mouthForm * 9.5 * cornerCurve;
+          y -= mouthX * (u - 0.5) * 6.5;
           this.applyHeadTransformInPlace(x, y, 0.76, 0.70, 0.05);
           x = this.tmpX;
           y = this.tmpY;
@@ -2523,13 +2572,33 @@ export class Live2DWebGLRenderer {
           break;
         }
         case PartRole.PROP_FLOAT: {
-          // Floating meme badges & plushie (Server Busy, DeepThink, Blue Whale plushie)
+          // Floating prop (Oru on Cushion) with idle float + interactive click/tap bounce
           const bob = Math.sin(timeSec * 2.4 + part.hashPhase * 4.2) * 5.2;
           const drift = Math.cos(timeSec * 1.6 + part.hashPhase * 2.8) * 2.4;
-          const tilt = Math.sin(timeSec * 1.9 + part.hashPhase * 3.5) * 0.042 + (this.fAzRad * 0.25);
-          this.rotate2DInPlace(x, y, rootX, rootY, tilt);
+          let bounceY = 0;
+          let bounceTilt = 0;
+          let bounceScaleX = 1;
+          let bounceScaleY = 1;
+          const bStart = this.propBounceStart.get(part.meta.id);
+          if (bStart !== undefined) {
+            const bt = timeSec - bStart;
+            if (bt >= 0 && bt < 0.95) {
+              const decay = Math.exp(-4.2 * bt);
+              bounceY = -Math.abs(Math.sin(bt * 12.5)) * 28.0 * decay;
+              bounceTilt = Math.sin(bt * 19.0) * 0.13 * decay;
+              const squash = Math.sin(bt * 22.0) * 0.08 * decay;
+              bounceScaleX = 1 + squash;
+              bounceScaleY = 1 - squash;
+            } else if (bt >= 0.95) {
+              this.propBounceStart.delete(part.meta.id);
+            }
+          }
+          const sx = rootX + (x - rootX) * bounceScaleX;
+          const sy = rootY + (y - rootY) * bounceScaleY;
+          const tilt = Math.sin(timeSec * 1.9 + part.hashPhase * 3.5) * 0.042 + (this.fAzRad * 0.25) + bounceTilt;
+          this.rotate2DInPlace(sx, sy, rootX, rootY, tilt);
           x = this.tmpX + drift + this.fAx * 0.26;
-          y = this.tmpY + bob + this.fAy * 0.16;
+          y = this.tmpY + bob + bounceY + this.fAy * 0.16;
           break;
         }
         case PartRole.FALLBACK_HEAD: {

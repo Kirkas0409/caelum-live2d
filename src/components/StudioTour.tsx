@@ -63,7 +63,7 @@ export const StudioTour: React.FC<StudioTourProps> = ({ open, isMobile, onClose 
     const measure = () => {
       if (step.id === 'stage') {
         const padL = isMobile ? 16 : 288;
-        const padR = isMobile ? 16 : 328;
+        const padR = isMobile ? 16 : 360;
         const padT = 88;
         const padB = isMobile ? 148 : 88;
         setHole({
@@ -95,18 +95,41 @@ export const StudioTour: React.FC<StudioTourProps> = ({ open, isMobile, onClose 
   if (!open || !step) return null;
 
   const last = index >= steps.length - 1;
-  const cardTop =
-    step.id === 'stage' && hole
-      ? Math.max(12, hole.y + hole.h / 2 - 72)
-      : hole && hole.y + hole.h + 168 < window.innerHeight
-        ? hole.y + hole.h + 12
-        : hole && hole.y > 180
-          ? Math.max(12, hole.y - 156)
-          : Math.max(12, window.innerHeight / 2 - 70);
-  const cardLeft = Math.min(
-    Math.max(12, (hole ? hole.x : 12)),
-    window.innerWidth - 332,
-  );
+  const vw = window.innerWidth;
+  const vh = window.innerHeight;
+  const cardW = Math.min(320, vw - 24);
+  const cardH = 156;
+
+  let cardLeft = Math.max(12, Math.round((vw - cardW) / 2));
+  let cardTop = Math.max(12, Math.round((vh - cardH) / 2));
+
+  if (hole) {
+    if (isMobile) {
+      cardLeft = Math.max(12, Math.round((vw - cardW) / 2));
+      if (step.id === 'header') {
+        cardTop = Math.min(vh - cardH - 16, hole.y + hole.h + 16);
+      } else if (step.id === 'stage') {
+        cardTop = Math.min(vh - cardH - 156, Math.max(84, hole.y + hole.h - cardH - 16));
+      } else {
+        cardTop = Math.max(16, hole.y - cardH - 16);
+      }
+    } else if (step.id === 'header') {
+      cardLeft = Math.max(12, Math.round((vw - cardW) / 2));
+      cardTop = Math.min(vh - cardH - 16, hole.y + hole.h + 16);
+    } else if (step.id === 'dock') {
+      cardLeft = Math.min(vw - cardW - 16, hole.x + hole.w + 18);
+      cardTop = Math.max(88, Math.min(vh - cardH - 24, hole.y + 40));
+    } else if (step.id === 'inspector') {
+      cardLeft = Math.max(16, hole.x - cardW - 18);
+      cardTop = Math.max(88, Math.min(vh - cardH - 24, hole.y + 40));
+    } else if (step.id === 'stage') {
+      cardLeft = Math.max(16, Math.min(vw - cardW - 16, hole.x + 20));
+      cardTop = Math.min(vh - cardH - 96, Math.max(88, hole.y + hole.h - cardH - 20));
+    } else {
+      cardLeft = Math.max(12, Math.min(vw - cardW - 12, Math.round(hole.x + (hole.w - cardW) / 2)));
+      cardTop = Math.max(16, hole.y - cardH - 16);
+    }
+  }
 
   return (
     <div className="fixed inset-0 z-[60]" role="dialog" aria-modal="true" aria-labelledby="studio-tour-title">
@@ -115,7 +138,7 @@ export const StudioTour: React.FC<StudioTourProps> = ({ open, isMobile, onClose 
         style={{
           background: hole
             ? undefined
-            : 'rgba(10, 15, 28, 0.48)',
+            : 'rgba(10, 15, 28, 0.56)',
         }}
         onClick={() => onClose(true)}
       />
@@ -127,32 +150,40 @@ export const StudioTour: React.FC<StudioTourProps> = ({ open, isMobile, onClose 
             top: hole.y,
             width: hole.w,
             height: hole.h,
-            boxShadow: '0 0 0 9999px rgba(10, 15, 28, 0.48)',
-            border: '1.5px solid var(--md-sys-color-primary)',
+            boxShadow: '0 0 0 9999px rgba(10, 15, 28, 0.52)',
+            border: '2px solid var(--md-sys-color-primary)',
           }}
         />
       )}
       <div
-        className="absolute w-[min(320px,calc(100vw-24px))] rounded-[18px] hig-material-elevated p-3.5 flex flex-col gap-3 palette-enter"
-        style={{ left: cardLeft, top: cardTop }}
+        className="absolute rounded-[18px] p-4 flex flex-col gap-3 palette-enter"
+        style={{
+          left: cardLeft,
+          top: cardTop,
+          width: cardW,
+          background: 'var(--md-sys-color-surface)',
+          color: 'var(--md-sys-color-on-surface)',
+          border: '1px solid var(--md-sys-color-outline-variant)',
+          boxShadow: '0 18px 42px rgba(0, 0, 0, 0.28)',
+        }}
         onClick={(e) => e.stopPropagation()}
       >
         <div>
-          <p className="text-[10.5px] font-medium text-[var(--md-sys-color-on-surface-variant)]">
+          <p className="text-[11px] font-semibold text-[var(--md-sys-color-primary)]">
             {index + 1} / {steps.length}
           </p>
-          <h2 id="studio-tour-title" className="text-[14px] font-semibold mt-0.5">
+          <h2 id="studio-tour-title" className="text-[14.5px] font-semibold mt-0.5">
             {step.title}
           </h2>
-          <p className="mt-1 text-[12px] leading-snug text-[var(--md-sys-color-on-surface-variant)]">
+          <p className="mt-1.5 text-[12.5px] leading-relaxed text-[var(--md-sys-color-on-surface-variant)]">
             {step.body}
           </p>
         </div>
-        <div className="flex items-center justify-between gap-2">
+        <div className="flex items-center justify-between gap-2 pt-0.5">
           <button
             type="button"
             onClick={() => onClose(true)}
-            className="md3-interactive h-8 px-3 rounded-full text-[12px] font-medium cursor-pointer"
+            className="md3-interactive h-8 px-3.5 rounded-full text-[12px] font-medium cursor-pointer"
             style={{
               background: 'var(--md-sys-color-surface-container-high)',
               color: 'var(--md-sys-color-on-surface)',
@@ -166,7 +197,7 @@ export const StudioTour: React.FC<StudioTourProps> = ({ open, isMobile, onClose 
               if (last) onClose(true);
               else setIndex((i) => i + 1);
             }}
-            className="md3-interactive h-8 px-3 rounded-full text-[12px] font-medium cursor-pointer"
+            className="md3-interactive h-8 px-4 rounded-full text-[12px] font-medium cursor-pointer"
             style={{
               background: 'var(--md-sys-color-primary)',
               color: 'var(--md-sys-color-on-primary)',

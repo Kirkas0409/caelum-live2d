@@ -127,6 +127,10 @@ export function deriveRigCapabilities(
   let whaleTail = false;
   let headFins = false;
   let starryEyes = false;
+  let arms = false;
+  let ahoge = false;
+  let skirt = false;
+  let ribbon = false;
 
   for (const p of parts) {
     const id = p.id;
@@ -134,6 +138,10 @@ export function deriveRigCapabilities(
     if (id.startsWith('whale_tail')) whaleTail = true;
     if (id.startsWith('head_fin')) headFins = true;
     if (id.endsWith('_starry')) starryEyes = true;
+    if (id.startsWith('arm_') || id.startsWith('hand_')) arms = true;
+    if (id.includes('ahoge')) ahoge = true;
+    if (id.includes('skirt')) skirt = true;
+    if (id.includes('ribbon') || id.includes('pouch')) ribbon = true;
   }
 
   return {
@@ -143,6 +151,10 @@ export function deriveRigCapabilities(
     catEars,
     starryEyes,
     bust: bust !== null && bust.amount > 0,
+    arms,
+    ahoge,
+    skirt,
+    ribbon,
   };
 }
 

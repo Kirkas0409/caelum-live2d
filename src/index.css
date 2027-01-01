@@ -460,3 +460,12 @@ html.pet-transparent-mode #root {
   overflow: hidden;
   user-select: none;
 }
+
+@keyframes oru-heart-float {
+  0% { opacity: 0; transform: translate(-50%, 0) scale(0.5); }
+  18% { opacity: 1; transform: translate(calc(-50% + var(--hx, 0px) * 0.3), -16px) scale(1.15); }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--hx, 0px)), -72px) scale(0.9); }
+}
+.oru-heart {
+  animation: oru-heart-float 1.05s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}

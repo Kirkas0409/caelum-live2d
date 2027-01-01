@@ -344,6 +344,7 @@ export const ExtensionHubPanel: React.FC<ExtensionHubPanelProps> = React.memo(
                 </button>
               </form>
 
+              {PACKAGE_TEMPLATE_REPO_SPEC && (
               <div className="flex flex-wrap items-center justify-between gap-2 text-[11px]">
                 <button
                   type="button"
@@ -365,6 +366,7 @@ export const ExtensionHubPanel: React.FC<ExtensionHubPanelProps> = React.memo(
                   <ExternalLink className="w-3 h-3" />
                 </a>
               </div>
+              )}
 
               {repoError && (
                 <div

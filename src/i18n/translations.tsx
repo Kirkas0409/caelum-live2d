@@ -27,19 +27,14 @@ export const LOCALES: LocaleMeta[] = [
 const STORAGE_KEY = 'live2d-studio-locale';
 
 export function detectInitialLocale(): Locale {
-  if (typeof window === 'undefined') return 'zh-CN';
+  if (typeof window === 'undefined') return 'zh-TW';
   try {
     const saved = window.localStorage.getItem(STORAGE_KEY) as Locale | null;
     if (saved && LOCALES.some((l) => l.id === saved)) return saved;
   } catch {
     // ignore storage errors
   }
-  const nav = (navigator.language || 'zh-CN').toLowerCase();
-  if (nav.startsWith('zh-tw') || nav.startsWith('zh-hk') || nav.startsWith('zh-hant')) return 'zh-TW';
-  if (nav.startsWith('zh')) return 'zh-CN';
-  if (nav.startsWith('ja')) return 'ja';
-  if (nav.startsWith('ko')) return 'ko';
-  return 'en';
+  return 'zh-TW';
 }
 
 export interface TranslationDict {
@@ -515,7 +510,7 @@ const ZH_CN: TranslationDict = {
   toastGyroUnsupported: '当前设备未检测到陀螺仪或重力传感器',
   toastGyroHttpsRequired: '陀螺仪重力感应需要在 HTTPS 安全上下文中使用',
   guideTitle: '探索 LangCore 语核',
-  guideDesc: '了解语核酱背后的 AI 生态与产品',
+  guideDesc: '凱勒姆 & 歐魯 Live2D 互動展示',
   guideCta: '语核',
   guideDismiss: '关闭引导',
   guideDontShow: '下次不再弹出',
@@ -801,7 +796,7 @@ const ZH_TW: TranslationDict = {
   toastIphoneConnectFailed: '連線 iPhone 失敗',
   toastObsUrlCopied: '已複製 OBS 透明來源連結',
   shareLink: '分享',
-  toastShareCopied: '連結已複製',
+  toastShareCopied: '已複製連結',
   controlPanel: '控制面板',
   closePanel: '收合面板',
   tabParams: '參數',
@@ -854,7 +849,7 @@ const ZH_TW: TranslationDict = {
   toastGyroUnsupported: '目前裝置未偵測到陀螺儀或重力感測器',
   toastGyroHttpsRequired: '陀螺儀重力感應需要在 HTTPS 安全環境中使用',
   guideTitle: '探索 LangCore 語核',
-  guideDesc: '了解語核醬背後的 AI 生態與產品',
+  guideDesc: '凱勒姆 & 歐魯 Live2D 互動展示',
   guideCta: '語核',
   guideDismiss: '關閉引導',
   guideDontShow: '下次不再彈出',
@@ -1202,7 +1197,7 @@ const EN: TranslationDict = {
   tourDone: 'Done',
   tourReplay: 'Tour the studio',
   tourHeaderTitle: 'Top bar',
-  tourHeaderBody: 'Switch characters, background, music, share, and theme here. You next 🍌 is how a character can join this capsule.',
+  tourHeaderBody: 'Switch background, music, share link, and theme here.',
   tourDockTitle: 'Expressions and tracking',
   tourDockBody: 'Pick expressions and vowels, or turn on the camera / iPhone tracker.',
   tourStageTitle: 'Stage',
@@ -1541,7 +1536,7 @@ const JA: TranslationDict = {
   tourDone: '完了',
   tourReplay: 'スタジオ案内',
   tourHeaderTitle: 'トップバー',
-  tourHeaderBody: 'キャラ切り替え、背景、音楽、共有、テーマはここ。次はあなた 🍌 でカプセルに載せられます。',
+  tourHeaderBody: '背景、音楽、共有、テーマの切り替えはここから行えます。',
   tourDockTitle: '表情とトラッキング',
   tourDockBody: '表情と口形、カメラや iPhone の顔認識を開きます。',
   tourStageTitle: 'ステージ',
@@ -1880,7 +1875,7 @@ const KO: TranslationDict = {
   tourDone: '완료',
   tourReplay: '스튜디오 안내',
   tourHeaderTitle: '상단 바',
-  tourHeaderBody: '캐릭터, 배경, 음악, 공유, 테마는 여기. 다음은 너 🍌 로 캡슐에 올릴 수 있습니다.',
+  tourHeaderBody: '배경, 음악, 공유, 테마를 여기에서 전환할 수 있습니다.',
   tourDockTitle: '표정과 트래킹',
   tourDockBody: '표정과 입 모양을 고르거나 카메라 / iPhone 트래킹을 켭니다.',
   tourStageTitle: '스테이지',

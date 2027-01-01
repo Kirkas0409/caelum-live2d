@@ -123,7 +123,7 @@ export const ACCESSORY_COPY: Record<Locale, AccessoryCopy> = {
     tabLocal: 'Local PNG',
     close: 'Close',
     disclaimerTitle: 'Third-Party Content Notice',
-    disclaimerBody: 'Third-party GitHub repository assets are hosted and maintained by their authors. LangCore Live2D Studio is not responsible for third-party repository content.',
+    disclaimerBody: 'Third-party GitHub repository assets are hosted and maintained by their authors. Caelum & Oru Live2D Studio is not responsible for third-party repository content.',
     repoPlaceholder: 'owner/repo or https://github.com/owner/repo',
     repoLoad: 'Load',
     repoLoading: 'Loading…',

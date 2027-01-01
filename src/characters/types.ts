@@ -89,6 +89,10 @@ export interface RigCapabilities {
   readonly starryEyes: boolean;
   /** Torso layers carry a chest region that the local bust mesh-deform field can drive. */
   readonly bust: boolean;
+  readonly arms: boolean;
+  readonly ahoge: boolean;
+  readonly skirt: boolean;
+  readonly ribbon: boolean;
 }
 
 /**

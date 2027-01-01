@@ -15,10 +15,22 @@ export function filterParamDefinitionsForCapabilities(
 ): ParamDefinition[] {
   return PARAM_DEFINITIONS.filter((def) => {
     if (def.group !== groupId) return false;
+    if (!capabilities.arms && (def.id === 'ParamArmL' || def.id === 'ParamArmR')) return false;
     if (!capabilities.ledGlow && def.id === 'ParamCatEarGlow') return false;
+    if (!capabilities.catEars && def.id === 'ParamCatEarBounce') return false;
+    if (!capabilities.ahoge && def.id === 'ParamAhoge') return false;
+    if (!capabilities.skirt && def.id === 'ParamSkirtSway') return false;
+    if (!capabilities.ribbon && def.id === 'ParamRibbonSway') return false;
     if (!capabilities.whaleTail && def.id === 'ParamTailSway') return false;
     if (!capabilities.bust && (def.id === 'ParamBustX' || def.id === 'ParamBustY')) return false;
     if (!capabilities.starryEyes && def.id === 'ParamEyeStarry') return false;
+    if (
+      !capabilities.catEars &&
+      !capabilities.whaleTail &&
+      (def.id === 'ParamEyeJellyX' || def.id === 'ParamEyeJellyY' || def.id === 'ParamLashWiggle')
+    ) {
+      return false;
+    }
     return true;
   });
 }

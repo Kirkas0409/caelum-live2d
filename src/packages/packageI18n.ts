@@ -150,14 +150,14 @@ const ZH_TW: ExtensionHubCopy = {
 };
 
 const EN: ExtensionHubCopy = {
-  title: 'Extensions (Characters / Accessories / Plugins)',
+  title: 'Extensions & Accessories',
   close: 'Close',
   tabRepo: 'GitHub Repo',
   tabWearing: 'Accessories',
   tabInstalled: 'Installed',
   disclaimerTitle: 'Third-Party Content Notice',
   disclaimerBody:
-    'Third-party GitHub characters, accessories, and plugins are hosted and maintained by their authors. LangCore Live2D Studio is not responsible for third-party content. Sandboxed script plugins stay paused until you explicitly approve them.',
+    'Third-party GitHub characters, accessories, and plugins are hosted and maintained by their authors. Caelum & Oru Live2D Studio is not responsible for third-party content. Sandboxed script plugins stay paused until you explicitly approve them.',
   repoPlaceholder: 'owner/repo or GitHub repository URL',
   repoLoad: 'Load',
   repoLoading: 'Loading…',

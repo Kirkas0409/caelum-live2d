@@ -183,11 +183,34 @@
    "clipBy": "eye_R_sclera"
   },
   {
+   "id": "eye_R_starry",
+   "name": "eye_R_starry",
+   "nameZh": "右星星眼",
+   "group": "face",
+   "zIndex": 7,
+   "pivot": [
+    336.3,
+    168.9
+   ],
+   "meshCols": 4,
+   "meshRows": 4,
+   "src": "./characters/xingchen/parts/eye_R_starry.png",
+   "bounds": {
+    "x": 319,
+    "y": 151,
+    "w": 35,
+    "h": 37
+   },
+   "visible": true,
+   "opacity": 1,
+   "clipBy": "eye_R_sclera"
+  },
+  {
    "id": "eye_R_lashes_lower",
    "name": "eye_R_lashes_lower",
    "nameZh": "右下睫毛",
    "group": "face",
-   "zIndex": 7,
+   "zIndex": 8,
    "pivot": [
     336.3,
     176.9
@@ -209,7 +232,7 @@
    "name": "eye_R_lashes_upper",
    "nameZh": "右上睫毛",
    "group": "face",
-   "zIndex": 8,
+   "zIndex": 9,
    "pivot": [
     336.3,
     162.9
@@ -231,7 +254,7 @@
    "name": "eye_R_closed",
    "nameZh": "右閉眼",
    "group": "face",
-   "zIndex": 9,
+   "zIndex": 10,
    "pivot": [
     336.3,
     168.9
@@ -253,7 +276,7 @@
    "name": "eye_L_sclera",
    "nameZh": "左眼白",
    "group": "face",
-   "zIndex": 10,
+   "zIndex": 11,
    "pivot": [
     406.3,
     164.4
@@ -275,7 +298,7 @@
    "name": "eye_L_iris",
    "nameZh": "左虹膜",
    "group": "face",
-   "zIndex": 11,
+   "zIndex": 12,
    "pivot": [
     406.3,
     164.4
@@ -298,7 +321,7 @@
    "name": "eye_L_highlight_main",
    "nameZh": "左眼高光",
    "group": "face",
-   "zIndex": 12,
+   "zIndex": 13,
    "pivot": [
     406.3,
     164.4
@@ -317,11 +340,34 @@
    "clipBy": "eye_L_sclera"
   },
   {
+   "id": "eye_L_starry",
+   "name": "eye_L_starry",
+   "nameZh": "左星星眼",
+   "group": "face",
+   "zIndex": 14,
+   "pivot": [
+    406.3,
+    164.4
+   ],
+   "meshCols": 4,
+   "meshRows": 4,
+   "src": "./characters/xingchen/parts/eye_L_starry.png",
+   "bounds": {
+    "x": 389,
+    "y": 146,
+    "w": 35,
+    "h": 37
+   },
+   "visible": true,
+   "opacity": 1,
+   "clipBy": "eye_L_sclera"
+  },
+  {
    "id": "eye_L_lashes_lower",
    "name": "eye_L_lashes_lower",
    "nameZh": "左下睫毛",
    "group": "face",
-   "zIndex": 13,
+   "zIndex": 15,
    "pivot": [
     406.3,
     172.4
@@ -343,7 +389,7 @@
    "name": "eye_L_lashes_upper",
    "nameZh": "左上睫毛",
    "group": "face",
-   "zIndex": 14,
+   "zIndex": 16,
    "pivot": [
     406.3,
     158.4
@@ -365,7 +411,7 @@
    "name": "eye_L_closed",
    "nameZh": "左閉眼",
    "group": "face",
-   "zIndex": 15,
+   "zIndex": 17,
    "pivot": [
     406.3,
     164.4
@@ -387,7 +433,7 @@
    "name": "brow_R",
    "nameZh": "右眉",
    "group": "face",
-   "zIndex": 16,
+   "zIndex": 18,
    "pivot": [
     333.0,
     153.5
@@ -409,7 +455,7 @@
    "name": "brow_L",
    "nameZh": "左眉",
    "group": "face",
-   "zIndex": 17,
+   "zIndex": 19,
    "pivot": [
     407.0,
     151.5
@@ -431,7 +477,7 @@
    "name": "mouth_cavity",
    "nameZh": "張嘴",
    "group": "face",
-   "zIndex": 18,
+   "zIndex": 20,
    "pivot": [
     376.0,
     234.0
@@ -453,7 +499,7 @@
    "name": "mouth_lip_open",
    "nameZh": "張嘴唇線",
    "group": "face",
-   "zIndex": 19,
+   "zIndex": 21,
    "pivot": [
     376.0,
     234.0
@@ -471,11 +517,33 @@
    "opacity": 1
   },
   {
+   "id": "mouth_pout",
+   "name": "mouth_pout",
+   "nameZh": "圓唇 (O/U)",
+   "group": "face",
+   "zIndex": 22,
+   "pivot": [
+    376.0,
+    232.0
+   ],
+   "meshCols": 6,
+   "meshRows": 6,
+   "src": "./characters/xingchen/parts/mouth_pout.png",
+   "bounds": {
+    "x": 356,
+    "y": 219,
+    "w": 40,
+    "h": 32
+   },
+   "visible": true,
+   "opacity": 1
+  },
+  {
    "id": "mouth_closed",
    "name": "mouth_closed",
    "nameZh": "閉嘴",
    "group": "face",
-   "zIndex": 20,
+   "zIndex": 23,
    "pivot": [
     376.0,
     231.0
@@ -497,7 +565,7 @@
    "name": "hair_side_R",
    "nameZh": "右耳墜",
    "group": "hair",
-   "zIndex": 21,
+   "zIndex": 24,
    "pivot": [
     305.0,
     205.0
@@ -519,7 +587,7 @@
    "name": "hair_side_L",
    "nameZh": "左髮飾耳墜",
    "group": "hair",
-   "zIndex": 22,
+   "zIndex": 25,
    "pivot": [
     470.0,
     150.0
@@ -541,7 +609,7 @@
    "name": "hair_bangs",
    "nameZh": "瀏海與頭髮",
    "group": "hair",
-   "zIndex": 23,
+   "zIndex": 26,
    "pivot": [
     372.0,
     90.0
@@ -563,7 +631,7 @@
    "name": "prop_oru_cushion",
    "nameZh": "歐魯與坐墊",
    "group": "accessory",
-   "zIndex": 24,
+   "zIndex": 27,
    "pivot": [
     745.5,
     528.5

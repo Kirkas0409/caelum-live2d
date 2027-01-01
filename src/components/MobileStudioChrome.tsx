@@ -5,6 +5,7 @@ import {
   Crosshair,
   Download,
   Ellipsis,
+  HelpCircle,
   Eye,
   EyeOff,
   FlipHorizontal2,
@@ -111,6 +112,7 @@ interface MobileStudioChromeProps {
   onToggleTheme: () => void;
   onSnapshot: () => void;
   onCopyShareUrl: () => void;
+  onReplayTour?: () => void;
   holoCardOpen?: boolean;
   onToggleHoloCard?: () => void;
   onlineLabel: string | null;
@@ -213,6 +215,7 @@ export const MobileStudioChrome: React.FC<MobileStudioChromeProps> = React.memo(
   onToggleTheme,
   onSnapshot,
   onCopyShareUrl,
+  onReplayTour,
   holoCardOpen = false,
   onToggleHoloCard,
   onlineLabel,
@@ -438,30 +441,30 @@ export const MobileStudioChrome: React.FC<MobileStudioChromeProps> = React.memo(
                   <span>{onlineLabel}</span>
                 </span>
               )}
-              <div className="flex flex-wrap items-center gap-1">
+              <div className="grid grid-cols-2 gap-1.5">
                 <button
                   type="button"
                   onClick={() =>
                     onChangeRenderOptions({ showMeshWireframe: !renderOptions.showMeshWireframe })
                   }
                   aria-label={t.wireframe}
-                  title={t.wireframe}
-                  className="md3-interactive w-8.5 h-8.5 rounded-full flex items-center justify-center cursor-pointer"
+                  className="md3-interactive h-9 px-2.5 rounded-[12px] text-[12px] font-medium flex items-center gap-2 cursor-pointer"
                   style={{
                     background: renderOptions.showMeshWireframe
                       ? 'var(--md-sys-color-secondary-container)'
                       : 'var(--md-sys-color-surface-container)',
                     color: renderOptions.showMeshWireframe
                       ? 'var(--md-sys-color-on-secondary-container)'
-                      : 'var(--md-sys-color-on-surface-variant)',
+                      : 'var(--md-sys-color-on-surface)',
                   }}
                 >
-                  <Grid3X3 className="w-4 h-4" />
+                  <Grid3X3 className="w-3.5 h-3.5 shrink-0" />
+                  <span className="truncate">{t.wireframe}</span>
                 </button>
                 <OptionMenu
-                  compact
                   ariaLabel={t.switchBg}
-                  icon={<Layers className="w-4 h-4" />}
+                  label={t.switchBg}
+                  icon={<Layers className="w-3.5 h-3.5" />}
                   highlighted={renderOptions.backgroundStyle === 'image'}
                   items={backgroundItems}
                 />
@@ -474,18 +477,18 @@ export const MobileStudioChrome: React.FC<MobileStudioChromeProps> = React.memo(
                       onToggleCast();
                     }}
                     aria-label={STAGE_COPY[locale].castTitle}
-                    title={STAGE_COPY[locale].castTitle}
-                    className="md3-interactive w-8.5 h-8.5 rounded-full flex items-center justify-center cursor-pointer"
+                    className="md3-interactive h-9 px-2.5 rounded-[12px] text-[12px] font-medium flex items-center gap-2 cursor-pointer"
                     style={{
                       background: castCount > 1
                         ? 'var(--md-sys-color-primary-container)'
                         : 'var(--md-sys-color-surface-container)',
                       color: castCount > 1
                         ? 'var(--md-sys-color-on-primary-container)'
-                        : 'var(--md-sys-color-on-surface-variant)',
+                        : 'var(--md-sys-color-on-surface)',
                     }}
                   >
-                    <Users className="w-4 h-4" />
+                    <Users className="w-3.5 h-3.5 shrink-0" />
+                    <span className="truncate">{STAGE_COPY[locale].castButton}</span>
                   </button>
                 )}
                 {onToggleAccessories && (
@@ -497,65 +500,93 @@ export const MobileStudioChrome: React.FC<MobileStudioChromeProps> = React.memo(
                       onToggleAccessories();
                     }}
                     aria-label={ACCESSORY_COPY[locale].title}
-                    title={ACCESSORY_COPY[locale].title}
-                    className="md3-interactive w-8.5 h-8.5 rounded-full flex items-center justify-center cursor-pointer"
+                    className="md3-interactive h-9 px-2.5 rounded-[12px] text-[12px] font-medium flex items-center gap-2 cursor-pointer"
                     style={{
                       background: accessoryCount > 0
                         ? 'var(--md-sys-color-primary-container)'
                         : 'var(--md-sys-color-surface-container)',
                       color: accessoryCount > 0
                         ? 'var(--md-sys-color-on-primary-container)'
-                        : 'var(--md-sys-color-on-surface-variant)',
+                        : 'var(--md-sys-color-on-surface)',
                     }}
                   >
-                    <Ribbon className="w-4 h-4" />
+                    <Ribbon className="w-3.5 h-3.5 shrink-0" />
+                    <span className="truncate">{ACCESSORY_COPY[locale].button}</span>
                   </button>
                 )}
                 <OptionMenu
-                  compact
                   ariaLabel={t.music}
-                  icon={<Music2 className="w-4 h-4" />}
+                  label={t.music}
+                  icon={<Music2 className="w-3.5 h-3.5" />}
                   highlighted={musicChoice !== 'off'}
                   items={musicItems}
                 />
                 <button
                   type="button"
-                  onClick={onCopyShareUrl}
+                  onClick={() => {
+                    setMoreOpen(false);
+                    onCopyShareUrl();
+                  }}
                   aria-label={t.shareLink}
-                  title={t.shareLink}
-                  className="md3-interactive w-8.5 h-8.5 rounded-full flex items-center justify-center cursor-pointer"
-                  style={{
-                    background: 'var(--md-sys-color-surface-container)',
-                    color: 'var(--md-sys-color-on-surface-variant)',
-                  }}
-                >
-                  <Link2 className="w-4 h-4" />
-                </button>
-                <button
-                  type="button"
-                  onClick={onSnapshot}
-                  aria-label={t.snapshot}
-                  className="md3-interactive w-8.5 h-8.5 rounded-full flex items-center justify-center cursor-pointer"
-                  style={{
-                    background: 'var(--md-sys-color-primary-container)',
-                    color: 'var(--md-sys-color-on-primary-container)',
-                  }}
-                >
-                  <Camera className="w-4 h-4" />
-                </button>
-                <LanguageSwitcher compact />
-                <button
-                  type="button"
-                  onClick={onToggleTheme}
-                  aria-label={t.toggleTheme}
-                  className="md3-interactive w-8.5 h-8.5 rounded-full flex items-center justify-center cursor-pointer"
+                  className="md3-interactive h-9 px-2.5 rounded-[12px] text-[12px] font-medium flex items-center gap-2 cursor-pointer"
                   style={{
                     background: 'var(--md-sys-color-surface-container)',
                     color: 'var(--md-sys-color-on-surface)',
                   }}
                 >
-                  {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+                  <Link2 className="w-3.5 h-3.5 shrink-0" />
+                  <span className="truncate">{t.shareLink}</span>
                 </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMoreOpen(false);
+                    onSnapshot();
+                  }}
+                  aria-label={t.snapshot}
+                  className="md3-interactive h-9 px-2.5 rounded-[12px] text-[12px] font-medium flex items-center gap-2 cursor-pointer"
+                  style={{
+                    background: 'var(--md-sys-color-primary-container)',
+                    color: 'var(--md-sys-color-on-primary-container)',
+                  }}
+                >
+                  <Camera className="w-3.5 h-3.5 shrink-0" />
+                  <span className="truncate">{t.snapshot}</span>
+                </button>
+                {onReplayTour && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMoreOpen(false);
+                      onReplayTour();
+                    }}
+                    aria-label={t.tourReplay}
+                    className="md3-interactive h-9 px-2.5 rounded-[12px] text-[12px] font-medium flex items-center gap-2 cursor-pointer"
+                    style={{
+                      background: 'var(--md-sys-color-surface-container)',
+                      color: 'var(--md-sys-color-on-surface)',
+                    }}
+                  >
+                    <HelpCircle className="w-3.5 h-3.5 shrink-0" />
+                    <span className="truncate">{t.tourReplay}</span>
+                  </button>
+                )}
+                <button
+                  type="button"
+                  onClick={onToggleTheme}
+                  aria-label={t.toggleTheme}
+                  className="md3-interactive h-9 px-2.5 rounded-[12px] text-[12px] font-medium flex items-center gap-2 cursor-pointer"
+                  style={{
+                    background: 'var(--md-sys-color-surface-container)',
+                    color: 'var(--md-sys-color-on-surface)',
+                  }}
+                >
+                  {theme === 'dark' ? <Sun className="w-3.5 h-3.5 shrink-0" /> : <Moon className="w-3.5 h-3.5 shrink-0" />}
+                  <span className="truncate">{t.toggleTheme}</span>
+                </button>
+                <div className="flex items-center justify-center">
+                  <LanguageSwitcher compact />
+                </div>
               </div>
             </div>
           )}

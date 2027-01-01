@@ -271,7 +271,7 @@ export const TrackingDock: React.FC<TrackingDockProps> = React.memo(({
                   {allOn ? extras.propsAllOff : extras.propsAllOn}
                 </button>
               </div>
-              <div className="grid grid-cols-2 gap-1.5">
+              <div className={`grid ${characterProps.length === 1 ? 'grid-cols-1' : 'grid-cols-2'} gap-1.5`}>
                 {characterProps.map((prop) => {
                   const active = !!partStates[prop.id]?.visible;
                   const label = resolvePropLabel(prop, locale);
